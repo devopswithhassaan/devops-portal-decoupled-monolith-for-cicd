@@ -1,0 +1,85 @@
+name: backend ci/cd
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**"]
+
+env:
+  REGISTRY: docker.io
+  IMAGE_NAME: devopswithhassaan/devops-portal-backend  
+  IMAGE_TAG: beta
+  CONTAINER_NAME: backend   
+  FRONTEND_BACKEND_NETWORK: devops-portal-frontend-backend
+  BACKEND_MONGO_NETWORK: devops-portal-backend-mongo
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_UNAME }}
+          password: ${{ secrets.DOCKER_PASS }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+  deploy_to_server:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: SSH & deploy container
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            set -e
+            echo "Logging in to Docker Hub on remote server..."
+            echo "${{ secrets.DOCKER_PASS }}" | docker login -u "${{ secrets.DOCKER_UNAME }}" --password-stdin
+
+            echo "Pulling image..."
+            docker pull ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+            echo "Stopping existing container (if any)..."
+            docker rm -f ${{ env.CONTAINER_NAME }} || true
+
+            echo "Removing previous image (if exists)..."
+            docker image prune -f --filter "until=24h"
+
+            docker run -d \
+              --name ${{ env.CONTAINER_NAME }} \
+              --restart always \
+              --network ${{ env.BACKEND_MONGO_NETWORK }} \
+              -e PORT=3000 \
+              -e MONGO_URL=mongodb://mongo:27017/devops_portal \
+              -e APP_VERSION=$(echo "${{ github.sha }}" | cut -c1-7) \
+              -e CLASSROOM_URL="${{ vars.CLASSROOM_URL }}" \
+              -e INSTRUCTOR_EMAILS="${{ vars.INSTRUCTOR_EMAILS }}" \
+              --health-cmd "wget -qO- http://127.0.0.1:3000/api/health || exit 1" \
+              --health-interval 10s \
+              ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+            echo "Connecting the backend to the frontend-backend network..."
+            docker network connect ${{ env.FRONTEND_BACKEND_NETWORK }} ${{ env.CONTAINER_NAME }}
+
+            echo "Waiting for the backend to become healthy..."
+            for i in $(seq 1 20); do
+              [ "$(docker inspect -f '{{.State.Health.Status}}' ${{ env.CONTAINER_NAME }})" = healthy ] && echo "Deployment completed!" && exit 0
+              sleep 3
+            done
+            docker logs --tail 30 ${{ env.CONTAINER_NAME }}
+            exit 1

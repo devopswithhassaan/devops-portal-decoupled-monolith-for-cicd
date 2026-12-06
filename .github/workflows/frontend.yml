@@ -1,0 +1,71 @@
+name: frontend ci/cd
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**"]
+
+env:
+  REGISTRY: docker.io
+  IMAGE_NAME: devopswithhassaan/devops-portal-frontend   
+  IMAGE_TAG: beta
+  CONTAINER_NAME: frontend
+  NETWORK: devops-portal-frontend-backend
+  SERVER_PORT: 80              
+  CONTAINER_PORT: 8080         
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_UNAME }}
+          password: ${{ secrets.DOCKER_PASS }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+  deploy_to_server:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: SSH & deploy container
+        uses: appleboy/ssh-action@v1.2.0
+
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ubuntu
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            set -e
+            echo "Logging in to Docker Hub on remote server..."
+            echo "${{ secrets.DOCKER_PASS }}" | docker login -u "${{ secrets.DOCKER_UNAME }}" --password-stdin
+
+            echo "Pulling image..."
+            docker pull ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+            echo "Stopping existing container (if any)..."
+            docker rm -f ${{ env.CONTAINER_NAME }} || true
+
+            echo "Removing previous image (if exists)..."
+            docker image prune -f --filter "until=24h"
+
+            docker run -d \
+              --name ${{ env.CONTAINER_NAME }} \
+              --restart always \
+              --network ${{ env.NETWORK }} \
+              -p ${{ env.SERVER_PORT }}:${{ env.CONTAINER_PORT }} \
+              ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+            echo "Deployment completed!"

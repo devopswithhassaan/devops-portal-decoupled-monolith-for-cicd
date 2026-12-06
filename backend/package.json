@@ -1,0 +1,18 @@
+{
+  "name": "devops-portal-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the DevOps Learning Portal: learning content and saved progress in MongoDB.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^6.22.0"
+  }
+}

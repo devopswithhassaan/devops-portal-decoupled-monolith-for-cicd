@@ -1,0 +1,112 @@
+{
+  "cohort": "December 2026 cohort",
+  "announcements": [
+    {
+      "date": "2026-12-06",
+      "title": "Workbooks are ready",
+      "text": "Download the Git and Linux scenario workbooks below. Read Git scenarios 1-4 before our first class this Saturday at 2:00 PM."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Before the first class",
+      "text": "Install Git and set up WSL 2 with Ubuntu (Windows) or use your Linux/macOS terminal. Bring a GitHub account; we create repositories live."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Welcome to the cohort",
+      "text": "Classes are live and hands-on, every Saturday and Sunday from 2:00 to 5:00 PM (PKT). The Join button opens 15 minutes before each class, and joining records your attendance."
+    }
+  ],
+  "materials": [
+    {
+      "id": "git-scenarios",
+      "track": "git",
+      "title": "7 Real-World Scenarios for Professional Git Workflows",
+      "summary": "Onboarding, feature branches, merge conflicts, stash, reverting a production change, cherry-pick, rebase, reflog recovery and releases.",
+      "file": "git-real-world-scenarios.pdf",
+      "downloadName": "DevOps with Hassaan - Git Real-World Scenarios.pdf",
+      "pages": 9
+    },
+    {
+      "id": "linux-scenarios",
+      "track": "linux",
+      "title": "16 Real-World Scenarios for Linux Operations",
+      "summary": "Server baselines, packages, permissions, systemd services, networking, tcpdump, disk and logs, security, Bash automation and performance.",
+      "file": "linux-real-world-scenarios.pdf",
+      "downloadName": "DevOps with Hassaan - Linux Real-World Scenarios.pdf",
+      "pages": 19
+    }
+  ],
+  "scenarios": {
+    "git": [
+      "Repository onboarding",
+      "Develop a feature",
+      "Resolve a merge conflict",
+      "Manage interrupted work",
+      "Handle a production incident",
+      "Recover and organize Git history",
+      "Prepare a release"
+    ],
+    "linux": [
+      "Know the server before touching it",
+      "Install tools and manage packages",
+      "Run and inspect the DevOps Portal application",
+      "Files, ownership, and least-privilege permissions",
+      "Investigate a slow or resource-hungry server",
+      "A Linux service is down",
+      "Network troubleshooting: DNS, routes, ports, and HTTP",
+      "Packet capture with tcpdump",
+      "Disk space, inodes, and log growth",
+      "Production readiness: SSH, firewall, and runbook",
+      "Diagnose an unavailable application",
+      "Linux service deployment and lifecycle",
+      "Bash scripting and automation",
+      "Advanced networking",
+      "Linux security and access management",
+      "Performance and capacity troubleshooting"
+    ]
+  },
+  "classroom": {
+    "_note": "Classes run every Saturday and Sunday, 2:00-5:00 PM Pakistan time (+05:00). Edit the sessions for your cohort. Set CLASSROOM_URL in docker-compose.yml to your Zoom/Meet/Teams link.",
+    "checkInOpensMinutesBefore": 15,
+    "sessions": [
+      {
+        "id": "2026-12-12-git",
+        "title": "Live lab: Git workflows (scenarios 1-4)",
+        "start": "2026-12-12T14:00:00+05:00",
+        "minutes": 180
+      },
+      {
+        "id": "2026-12-13-git",
+        "title": "Live lab: Git incidents, history and releases (scenarios 5-7)",
+        "start": "2026-12-13T14:00:00+05:00",
+        "minutes": 180
+      },
+      {
+        "id": "2026-12-19-linux",
+        "title": "Live lab: Linux servers, packages and permissions (1-4)",
+        "start": "2026-12-19T14:00:00+05:00",
+        "minutes": 180
+      },
+      {
+        "id": "2026-12-20-linux",
+        "title": "Live lab: Services, networking and tcpdump (5-8)",
+        "start": "2026-12-20T14:00:00+05:00",
+        "minutes": 180
+      },
+      {
+        "id": "2026-12-26-linux",
+        "title": "Live lab: Disk, readiness and incident diagnosis (9-12)",
+        "start": "2026-12-26T14:00:00+05:00",
+        "minutes": 180
+      },
+      {
+        "id": "2026-12-27-linux",
+        "title": "Live lab: Automation, security and performance (13-16)",
+        "start": "2026-12-27T14:00:00+05:00",
+        "minutes": 180
+      }
+    ],
+    "timetable": "Every Saturday & Sunday · 2:00–5:00 PM (PKT)"
+  }
+}

@@ -1,0 +1,874 @@
+{
+  "topics": [
+    {
+      "icon": "⌘",
+      "title": "Linux",
+      "description": "Navigate files, manage permissions, inspect services, and read logs.",
+      "href": "#linux"
+    },
+    {
+      "icon": "↔",
+      "title": "Networking",
+      "description": "Explore IP addresses, routes, DNS, connectivity, and HTTP requests.",
+      "href": "#networking"
+    },
+    {
+      "icon": "⑂",
+      "title": "Git & GitHub",
+      "description": "Practice commits, branches, Pull Requests, and merge conflicts.",
+      "href": "portal.html#downloads"
+    },
+    {
+      "icon": "▣",
+      "title": "Docker",
+      "description": "Run containers, inspect logs, and manage a simple local service.",
+      "href": "#docker"
+    },
+    {
+      "icon": "⟳",
+      "title": "CI/CD automation",
+      "description": "Create a GitHub Actions workflow and follow an automated run.",
+      "href": "#cicd"
+    },
+    {
+      "icon": "☸",
+      "title": "Kubernetes",
+      "description": "Inspect a cluster and deploy a practice workload safely.",
+      "href": "#kubernetes"
+    },
+    {
+      "icon": "⌘",
+      "title": "Terraform",
+      "description": "Format, validate, plan, and manage a local-only example.",
+      "href": "#terraform"
+    },
+    {
+      "icon": "☁",
+      "title": "AWS",
+      "description": "Check your CLI identity and explore read-only cloud commands.",
+      "href": "#aws"
+    },
+    {
+      "icon": "◉",
+      "title": "Observability",
+      "description": "Practice checking service health, logs, metrics, and response times.",
+      "href": "#observability"
+    }
+  ],
+  "learningPaths": [
+    {
+      "id": "linux",
+      "title": "Linux",
+      "icon": "⌘",
+      "description": "Build confidence using the Linux command line.",
+      "note": "Use Ubuntu, Debian, or WSL for these examples. Practice sudo and package installation in a disposable VM; systemctl and journalctl require systemd.",
+      "lessons": [
+        {
+          "title": "Navigate the Linux filesystem",
+          "commands": [
+            {
+              "text": "pwd",
+              "note": "Print the directory you are currently in."
+            },
+            {
+              "text": "ls -lah",
+              "note": "List files, including hidden files, with readable sizes."
+            },
+            {
+              "text": "cd ~",
+              "note": "Go to your home directory."
+            },
+            {
+              "text": "cd ~/devops-practice",
+              "note": "Move into your practice directory after creating it."
+            }
+          ]
+        },
+        {
+          "title": "Create and manage files and directories",
+          "commands": [
+            {
+              "text": "mkdir -p ~/devops-practice",
+              "note": "Create a practice directory if it does not exist."
+            },
+            {
+              "text": "touch ~/devops-practice/notes.txt",
+              "note": "Create an empty file."
+            },
+            {
+              "text": "cp ~/devops-practice/notes.txt ~/devops-practice/notes-copy.txt",
+              "note": "Copy a file."
+            },
+            {
+              "text": "mv ~/devops-practice/notes-copy.txt ~/devops-practice/archive.txt",
+              "note": "Rename or move a file."
+            }
+          ]
+        },
+        {
+          "title": "Read, edit, and search files",
+          "commands": [
+            {
+              "text": "cat ~/devops-practice/notes.txt",
+              "note": "Print a small file in the terminal."
+            },
+            {
+              "text": "nano ~/devops-practice/notes.txt",
+              "note": "Open the file in the beginner-friendly Nano editor; save with Ctrl+O and exit with Ctrl+X."
+            },
+            {
+              "text": "grep -n \"TODO\" ~/devops-practice/notes.txt",
+              "note": "Find lines containing TODO and show their line numbers."
+            }
+          ]
+        },
+        {
+          "title": "Understand file permissions",
+          "commands": [
+            {
+              "text": "touch ~/devops-practice/hello.sh",
+              "note": "Create a file to use for permission practice."
+            },
+            {
+              "text": "ls -l ~/devops-practice/hello.sh",
+              "note": "Inspect its current permissions."
+            },
+            {
+              "text": "chmod u+x ~/devops-practice/hello.sh",
+              "note": "Give only your user permission to execute this file."
+            },
+            {
+              "text": "ls -l ~/devops-practice/hello.sh",
+              "note": "Check how the permissions changed."
+            }
+          ]
+        },
+        {
+          "title": "Try basic networking commands",
+          "commands": [
+            {
+              "text": "ping -c 4 example.com",
+              "note": "Send four connectivity checks to a reserved example domain."
+            },
+            {
+              "text": "nslookup example.com",
+              "note": "Look up the domain's DNS records."
+            },
+            {
+              "text": "curl -I https://example.com",
+              "note": "Request only the HTTP response headers."
+            },
+            {
+              "text": "wget --spider https://example.com",
+              "note": "Check a URL without downloading its page."
+            }
+          ]
+        },
+        {
+          "title": "Monitor system resources",
+          "commands": [
+            {
+              "text": "top",
+              "note": "View running processes and CPU/memory usage; press q to exit."
+            },
+            {
+              "text": "df -h",
+              "note": "Check disk space in human-readable units."
+            },
+            {
+              "text": "free -h",
+              "note": "Check memory and swap usage."
+            }
+          ]
+        },
+        {
+          "title": "Inspect Linux services",
+          "commands": [
+            {
+              "text": "systemctl list-units --type=service --state=running --no-pager",
+              "note": "List currently running services."
+            },
+            {
+              "text": "systemctl status <service> --no-pager",
+              "note": "Inspect a service by replacing <service> with its name."
+            }
+          ]
+        },
+        {
+          "title": "Read system logs",
+          "commands": [
+            {
+              "text": "journalctl -b -n 50 --no-pager",
+              "note": "Read the 50 newest log entries from this boot."
+            },
+            {
+              "text": "journalctl -u <service> --since \"1 hour ago\" --no-pager",
+              "note": "Filter recent logs for one service; replace <service>."
+            }
+          ]
+        },
+        {
+          "title": "Install a package on Ubuntu or Debian",
+          "commands": [
+            {
+              "text": "sudo apt update",
+              "note": "Refresh the package index; this does not upgrade all installed software."
+            },
+            {
+              "text": "sudo apt install tree",
+              "note": "Install the small tree utility; use sudo only on a machine you control."
+            },
+            {
+              "text": "tree ~/devops-practice",
+              "note": "Display your practice directory as a tree."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "icon": "↔",
+      "description": "Learn a few reliable commands for checking network setup and reachability.",
+      "note": "These examples inspect your own machine or contact example.com. Network tools may need to be installed in your Linux environment.",
+      "lessons": [
+        {
+          "title": "Inspect addresses and routes",
+          "commands": [
+            {
+              "text": "ip addr",
+              "note": "View network interfaces and their IP addresses."
+            },
+            {
+              "text": "ip route",
+              "note": "View the routes your system uses to reach networks."
+            }
+          ]
+        },
+        {
+          "title": "Check connectivity and DNS",
+          "commands": [
+            {
+              "text": "ping -c 4 example.com",
+              "note": "Check whether a host responds to four network probes."
+            },
+            {
+              "text": "nslookup example.com",
+              "note": "Ask DNS to resolve a domain name."
+            },
+            {
+              "text": "getent hosts example.com",
+              "note": "Check name resolution using the system's configured lookup sources."
+            }
+          ]
+        },
+        {
+          "title": "Inspect an HTTP response",
+          "commands": [
+            {
+              "text": "curl -I https://example.com",
+              "note": "Request response headers without downloading the page."
+            },
+            {
+              "text": "curl -L https://example.com",
+              "note": "Follow redirects and print the response body."
+            },
+            {
+              "text": "wget --spider https://example.com",
+              "note": "Check whether a URL is reachable without saving its page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "icon": "▣",
+      "description": "Run and inspect containers locally, then clean up the practice container.",
+      "note": "Docker Desktop or Docker Engine must be installed and running. These steps use a local demo container and remove only the container created here.",
+      "lessons": [
+        {
+          "title": "Check Docker and run a test container",
+          "commands": [
+            {
+              "text": "docker --version",
+              "note": "Check that the Docker CLI is installed."
+            },
+            {
+              "text": "docker run --rm hello-world",
+              "note": "Download and run Docker's small test image, then remove its stopped container."
+            },
+            {
+              "text": "docker ps -a",
+              "note": "List running and stopped containers."
+            }
+          ]
+        },
+        {
+          "title": "Run and inspect a web container",
+          "commands": [
+            {
+              "text": "docker run -d --name web-practice -p 8080:80 nginx",
+              "note": "Start a local Nginx container and publish it at localhost:8080."
+            },
+            {
+              "text": "docker ps",
+              "note": "Check that your container is running."
+            },
+            {
+              "text": "docker logs web-practice",
+              "note": "Read the container's logs."
+            },
+            {
+              "text": "docker stop web-practice",
+              "note": "Stop the container you started."
+            },
+            {
+              "text": "docker rm web-practice",
+              "note": "Remove that stopped practice container."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cicd",
+      "title": "CI/CD automation",
+      "icon": "⟳",
+      "description": "Add a small GitHub Actions workflow and follow its run.",
+      "note": "Create the workflow file in a GitHub repository. GitHub Actions runs it after you push; the optional gh commands require GitHub CLI to be installed and signed in.",
+      "lessons": [
+        {
+          "title": "Create a starter GitHub Actions workflow",
+          "file": {
+            "name": ".github/workflows/ci.yml",
+            "contents": "name: Beginner CI\n\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the code\n        uses: actions/checkout@v4\n      - name: Run a simple check\n        run: echo \"Hello from GitHub Actions\""
+          },
+          "commands": [
+            {
+              "text": "mkdir -p .github/workflows",
+              "note": "Create the workflow folder in your repository; save the starter file there."
+            },
+            {
+              "text": "git add .github/workflows/ci.yml",
+              "note": "Stage the workflow file."
+            },
+            {
+              "text": "git commit -m \"Add beginner CI workflow\"",
+              "note": "Commit the workflow."
+            },
+            {
+              "text": "git push",
+              "note": "Push it to GitHub and open the Actions tab to see the run."
+            }
+          ]
+        },
+        {
+          "title": "Find workflow runs with GitHub CLI (optional)",
+          "commands": [
+            {
+              "text": "gh auth status",
+              "note": "Check whether GitHub CLI is signed in."
+            },
+            {
+              "text": "gh workflow list",
+              "note": "List workflows in the current repository."
+            },
+            {
+              "text": "gh run list",
+              "note": "Review recent workflow runs."
+            },
+            {
+              "text": "gh run view",
+              "note": "Inspect the latest run and its jobs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "icon": "☸",
+      "description": "Check a cluster context, create a small deployment, and inspect it.",
+      "note": "Only run create/delete commands against a local learning cluster (such as kind or minikube) or an explicitly approved sandbox. Never assume the current context is safe.",
+      "lessons": [
+        {
+          "title": "Check your cluster before changing anything",
+          "commands": [
+            {
+              "text": "kubectl config current-context",
+              "note": "See which cluster kubectl will use."
+            },
+            {
+              "text": "kubectl get nodes",
+              "note": "Check whether the selected cluster is available."
+            },
+            {
+              "text": "kubectl get pods -A",
+              "note": "List pods in all namespaces (read-only)."
+            }
+          ]
+        },
+        {
+          "title": "Deploy and remove a local practice workload",
+          "commands": [
+            {
+              "text": "kubectl create deployment hello-web --image=nginx",
+              "note": "Create a small practice deployment in the current namespace."
+            },
+            {
+              "text": "kubectl get deployments,pods",
+              "note": "Check the deployment and its pods."
+            },
+            {
+              "text": "kubectl describe deployment hello-web",
+              "note": "Inspect its configuration and events."
+            },
+            {
+              "text": "kubectl logs deployment/hello-web",
+              "note": "Read logs from a pod in the deployment."
+            },
+            {
+              "text": "kubectl delete deployment hello-web",
+              "note": "Remove the practice deployment you created."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "title": "Terraform",
+      "icon": "⌘",
+      "description": "Practice the infrastructure workflow using a built-in local-only resource.",
+      "note": "This example uses terraform_data and does not create cloud infrastructure or incur cloud charges. Save it as main.tf in a new practice folder.",
+      "lessons": [
+        {
+          "title": "Format, validate, and plan a local example",
+          "file": {
+            "name": "main.tf",
+            "contents": "terraform {\n  required_version = \">= 1.4.0\"\n}\n\nresource \"terraform_data\" \"practice\" {\n  input = \"hello, DevOps\"\n}"
+          },
+          "commands": [
+            {
+              "text": "terraform version",
+              "note": "Check that Terraform 1.4 or newer is installed."
+            },
+            {
+              "text": "terraform fmt",
+              "note": "Format the Terraform files in this folder."
+            },
+            {
+              "text": "terraform init",
+              "note": "Initialize the local Terraform working directory."
+            },
+            {
+              "text": "terraform validate",
+              "note": "Check the configuration for errors."
+            },
+            {
+              "text": "terraform plan",
+              "note": "Preview the local-only change before applying it."
+            }
+          ]
+        },
+        {
+          "title": "Apply and clean up the local example",
+          "commands": [
+            {
+              "text": "terraform apply",
+              "note": "Review the plan, type yes when prompted, and create only the local terraform_data object."
+            },
+            {
+              "text": "terraform state list",
+              "note": "List objects tracked in this local Terraform state."
+            },
+            {
+              "text": "terraform destroy",
+              "note": "Review the plan and type yes to remove the local practice object."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "title": "AWS",
+      "icon": "☁",
+      "description": "Learn AWS CLI identity and read-only discovery commands.",
+      "note": "Use a cohort-provided AWS sandbox and AWS IAM Identity Center (SSO) profile. These examples do not create or modify cloud resources; never paste access keys into source code.",
+      "lessons": [
+        {
+          "title": "Sign in and verify your AWS identity",
+          "commands": [
+            {
+              "text": "aws --version",
+              "note": "Check that AWS CLI v2 is installed."
+            },
+            {
+              "text": "aws configure sso",
+              "note": "Use the SSO details from your administrator and name the profile learning when prompted."
+            },
+            {
+              "text": "aws sso login --profile learning",
+              "note": "Sign in to the training profile in your browser."
+            },
+            {
+              "text": "aws sts get-caller-identity --profile learning",
+              "note": "Verify which account and identity the profile is using."
+            }
+          ]
+        },
+        {
+          "title": "Try a read-only AWS listing",
+          "commands": [
+            {
+              "text": "aws configure list --profile learning",
+              "note": "See which profile settings are active without printing secret keys."
+            },
+            {
+              "text": "aws s3 ls --profile learning",
+              "note": "List buckets your training identity is allowed to see; this does not change them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "icon": "◉",
+      "description": "Use logs, resource metrics, and HTTP checks to understand service health.",
+      "note": "Start with read-only checks. Some commands require systemd, Docker, or a local Kubernetes cluster to be available.",
+      "lessons": [
+        {
+          "title": "Inspect Linux logs and system resources",
+          "commands": [
+            {
+              "text": "journalctl -p warning -b -n 25 --no-pager",
+              "note": "Read recent warning or higher-priority logs from this boot."
+            },
+            {
+              "text": "uptime",
+              "note": "Check how long the system has been running and its load averages."
+            },
+            {
+              "text": "free -h",
+              "note": "Inspect memory use."
+            },
+            {
+              "text": "df -h",
+              "note": "Inspect disk space."
+            }
+          ]
+        },
+        {
+          "title": "Check a service response",
+          "commands": [
+            {
+              "text": "curl -sS -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\\n' https://example.com",
+              "note": "Print the HTTP status code and request duration without printing the page."
+            },
+            {
+              "text": "ping -c 4 example.com",
+              "note": "Check basic network reachability."
+            }
+          ]
+        },
+        {
+          "title": "Inspect container or Kubernetes logs (optional)",
+          "commands": [
+            {
+              "text": "docker stats --no-stream",
+              "note": "Take a one-time snapshot of running container resource use."
+            },
+            {
+              "text": "docker logs --tail 50 web-practice",
+              "note": "Read recent logs for the Docker practice container, if it is running."
+            },
+            {
+              "text": "kubectl get pods",
+              "note": "Check pods in the current Kubernetes namespace."
+            },
+            {
+              "text": "kubectl logs deployment/hello-web --tail=50",
+              "note": "Read recent logs from the Kubernetes practice deployment, if it is running."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Set up Git and make your first commit",
+      "detail": "Configure your name, initialize your practice folder, and save a README as your first snapshot.",
+      "tip": "Use your real name and the email associated with your GitHub account. These settings apply to your Git commits on this computer.",
+      "commands": [
+        {
+          "text": "git --version",
+          "note": "Check that Git is installed."
+        },
+        {
+          "text": "git config --global user.name \"Your Name\"",
+          "note": "Set the name shown on your commits."
+        },
+        {
+          "text": "git config --global user.email \"you@example.com\"",
+          "note": "Set the email shown on your commits."
+        },
+        {
+          "text": "git init",
+          "note": "Start tracking the current folder with Git."
+        },
+        {
+          "text": "git status",
+          "note": "See which files Git is tracking or has noticed."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage the README for your first commit."
+        },
+        {
+          "text": "git commit -m \"Add project README\"",
+          "note": "Save a snapshot with a short message."
+        },
+        {
+          "text": "git log --oneline",
+          "note": "View your new commit."
+        }
+      ]
+    },
+    {
+      "title": "Track, inspect, and commit a change",
+      "detail": "Edit your README, review what changed, stage it, and save another snapshot.",
+      "commands": [
+        {
+          "text": "git status",
+          "note": "Check what has changed."
+        },
+        {
+          "text": "git diff",
+          "note": "Review edits that have not been staged yet."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage your README changes."
+        },
+        {
+          "text": "git diff --staged",
+          "note": "Review exactly what will go into the commit."
+        },
+        {
+          "text": "git status",
+          "note": "Confirm README.md is staged before committing."
+        },
+        {
+          "text": "git commit -m \"Update project description\"",
+          "note": "Save the staged changes."
+        },
+        {
+          "text": "git log --oneline --decorate -5",
+          "note": "Review your five latest commits."
+        }
+      ]
+    },
+    {
+      "title": "Create a branch and merge it",
+      "detail": "Make a small README edit on a feature branch, then merge it back into your starting branch.",
+      "tip": "After committing on your feature branch, git switch - returns you to the branch you were on before.",
+      "commands": [
+        {
+          "text": "git switch -c feature/about-me",
+          "note": "Create and switch to a new feature branch."
+        },
+        {
+          "text": "git branch --show-current",
+          "note": "Confirm which branch you are using."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage an edit you made on the feature branch."
+        },
+        {
+          "text": "git commit -m \"Add my introduction\"",
+          "note": "Commit the branch change."
+        },
+        {
+          "text": "git switch -",
+          "note": "Switch back to your starting branch."
+        },
+        {
+          "text": "git merge feature/about-me",
+          "note": "Bring the feature branch into the current branch."
+        },
+        {
+          "text": "git log --oneline --graph --all",
+          "note": "See how the branch and merge appear in history."
+        }
+      ]
+    },
+    {
+      "title": "Connect your repository to GitHub",
+      "detail": "Create an empty repository on GitHub, connect it as a remote, and push your work.",
+      "tip": "On GitHub, create a new repository without adding a README or other files. Replace both placeholders in the URL. Add the remote only once.",
+      "commands": [
+        {
+          "text": "git branch -M main",
+          "note": "Name your current branch main."
+        },
+        {
+          "text": "git remote -v",
+          "note": "Check whether a remote is already configured."
+        },
+        {
+          "text": "git remote add origin https://github.com/<USERNAME>/<REPOSITORY>.git",
+          "note": "Connect your local repository to the empty GitHub repository."
+        },
+        {
+          "text": "git push -u origin main",
+          "note": "Upload main and set its upstream branch."
+        },
+        {
+          "text": "git push",
+          "note": "Use this shorter command for later pushes from main."
+        }
+      ]
+    },
+    {
+      "title": "Push a feature branch and open a Pull Request",
+      "detail": "Edit your README on its own branch, publish the change, then ask a cohort partner to review it on GitHub.",
+      "tip": "After pushing, open your repository on GitHub and use the prompt to create a Pull Request. Explain what changed and ask a classmate for feedback.",
+      "commands": [
+        {
+          "text": "git switch main",
+          "note": "Start from your main branch."
+        },
+        {
+          "text": "git switch -c feature/cohort-intro",
+          "note": "Create a branch for your change."
+        },
+        {
+          "text": "git status",
+          "note": "Check your work before staging."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage the file you edited."
+        },
+        {
+          "text": "git commit -m \"Add cohort introduction\"",
+          "note": "Commit the change on your feature branch."
+        },
+        {
+          "text": "git push -u origin feature/cohort-intro",
+          "note": "Publish the feature branch to GitHub."
+        }
+      ]
+    },
+    {
+      "title": "Practice resolving a merge conflict",
+      "detail": "In a throwaway repository, change the same README line differently on two branches and merge them.",
+      "tip": "The second merge is expected to pause with a conflict. Open README.md, remove the conflict markers (<<<<<<<, =======, >>>>>>>), keep the final text you want, then continue with the last commands.",
+      "commands": [
+        {
+          "text": "git switch main",
+          "note": "Start from main in a practice repository."
+        },
+        {
+          "text": "git switch -c conflict/first",
+          "note": "Create the first branch."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage your edit to a README line."
+        },
+        {
+          "text": "git commit -m \"Change introduction on first branch\"",
+          "note": "Commit the first version of the line."
+        },
+        {
+          "text": "git switch main",
+          "note": "Return to main before creating the other branch."
+        },
+        {
+          "text": "git switch -c conflict/second",
+          "note": "Create a second branch from unchanged main."
+        },
+        {
+          "text": "git add README.md",
+          "note": "Stage a different edit to the same README line."
+        },
+        {
+          "text": "git commit -m \"Change introduction on second branch\"",
+          "note": "Commit the competing version."
+        },
+        {
+          "text": "git switch main",
+          "note": "Return to main to combine the branches."
+        },
+        {
+          "text": "git merge conflict/first",
+          "note": "Merge the first branch successfully."
+        },
+        {
+          "text": "git merge conflict/second",
+          "note": "This should produce the practice conflict."
+        },
+        {
+          "text": "git status",
+          "note": "See which file needs to be resolved."
+        },
+        {
+          "text": "git add README.md",
+          "note": "After editing the file, mark the conflict resolved."
+        },
+        {
+          "text": "git commit -m \"Resolve README merge conflict\"",
+          "note": "Complete the merge after resolving the conflict."
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "category": "GIT BASICS",
+      "title": "Git book: Getting Started",
+      "description": "A free, detailed guide to the fundamentals of Git.",
+      "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+    },
+    {
+      "category": "QUICK REFERENCE",
+      "title": "GitHub Git cheat sheet",
+      "description": "Keep common Git commands close while you practice.",
+      "url": "https://education.github.com/git-cheat-sheet-education.pdf"
+    },
+    {
+      "category": "COLLABORATION",
+      "title": "GitHub: About pull requests",
+      "description": "Learn how Pull Requests help teams propose and review changes.",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests"
+    },
+    {
+      "category": "BRANCHES",
+      "title": "GitHub flow",
+      "description": "A beginner-friendly workflow for branches and Pull Requests.",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+    },
+    {
+      "category": "TROUBLESHOOTING",
+      "title": "Resolving a merge conflict",
+      "description": "Follow GitHub's guide to finding and resolving conflicts.",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts"
+    },
+    {
+      "category": "AUTOMATION",
+      "title": "GitHub Actions quickstart",
+      "description": "Create a simple workflow that runs automatically on GitHub.",
+      "url": "https://docs.github.com/en/actions/writing-workflows/quickstart"
+    }
+  ]
+}
