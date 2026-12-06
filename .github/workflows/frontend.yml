@@ -11,7 +11,7 @@ env:
   IMAGE_TAG: beta
   CONTAINER_NAME: frontend
   NETWORK: devops-portal-frontend-backend
-  SERVER_PORT: 80              
+  SERVER_PORT: 8080              
   CONTAINER_PORT: 8080         
 
 jobs:
