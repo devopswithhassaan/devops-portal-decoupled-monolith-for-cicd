@@ -1,6 +1,6 @@
 # Backend image, built in two stages.
 
-# ---- Stage 1: install the production dependencies ---
+# ---- Stage 1: install the production dependencies --
 FROM node:22-alpine AS deps
 WORKDIR /app
 
