@@ -58,7 +58,7 @@ jobs:
             echo "Stopping existing container (if any)..."
             docker rm -f ${{ env.CONTAINER_NAME }} || true
 
-            echo "Removing previous image (if exists)..."
+            echo "Removing previous image (if exists).."
             docker image prune -f --filter "until=24h"
 
             docker run -d \
